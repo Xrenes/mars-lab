@@ -47,6 +47,37 @@
     </div>
   </section>
 
+  <section class="section game-section" aria-labelledby="game-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Play &mdash; Mars Rover Drive</p>
+          <h2 id="game-heading" class="h2" data-split>Take <em>Perseverance</em> for a drive</h2>
+        </div>
+        <p class="lead reveal">Roll across Jezero-style dunes and collect as many glowing sample tubes as you can in 60 seconds.</p>
+      </div>
+      <div id="rover-game" class="rover-game reveal" tabindex="-1">
+        <canvas aria-label="Mars rover driving game"></canvas>
+        <div class="game-hud" aria-live="polite">
+          <span>Samples <strong data-game-score>0</strong></span>
+          <span>Time <strong data-game-time>60</strong>s</span>
+          <span>Best <strong data-game-best>0</strong></span>
+        </div>
+        <div class="game-overlay" data-game-overlay>
+          <p class="game-title" data-game-title>Drive with &uarr; &darr; &larr; &rarr; or W A S D</p>
+          <button type="button" class="btn btn-primary" data-game-start>Start driving</button>
+        </div>
+        <div class="game-pad" aria-hidden="true">
+          <button type="button" data-pad="up" tabindex="-1">&uarr;</button>
+          <button type="button" data-pad="left" tabindex="-1">&larr;</button>
+          <button type="button" data-pad="down" tabindex="-1">&darr;</button>
+          <button type="button" data-pad="right" tabindex="-1">&rarr;</button>
+        </div>
+        <p class="game-fallback">The game needs WebGL and the site served over http(s).</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="projects-heading">
     <div class="container">
       <div class="section-head">
@@ -105,6 +136,7 @@
 <script defer src="vendor/three/GLTFLoader.js" integrity="sha384-FassWWYNEPQsuRQm+59KIMcDetEc30bNyE9yfx16Ok8lvoowyH81LtrPmLWltJMh" crossorigin="anonymous"></script>
 <script defer src="vendor/three/DRACOLoader.js" integrity="sha384-WKtpSO6rnZwjQZ8E4xEf+rvDYmteIzrB4FzWU4DydnyriiSET1KQhsimyMpj/2Q1" crossorigin="anonymous"></script>
 <script defer src="js/scene/kit.js"></script>
+<script defer src="js/game/rover.js"></script>
 <script defer src="js/scene/core.js"></script>
 <script defer src="js/scene/scenes.js"></script>
 <script defer src="js/scene/boot.js"></script>

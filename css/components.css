@@ -296,3 +296,23 @@
   .planet-ui { left: 50%; right: auto; transform: translateX(-50%); bottom: 4.5rem; align-items: center; }
   .planet-focus .hero-copy { opacity: 0; pointer-events: none; }
 }
+
+/* ---------- research: Mars Rover Drive game ---------- */
+.rover-game { position: relative; aspect-ratio: 16 / 9; max-height: 78vh; width: 100%; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); background: #2a140c; outline: none; }
+.rover-game canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.game-hud { position: absolute; top: 1rem; left: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.game-hud span { padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(12,12,20,0.6); backdrop-filter: blur(8px); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.game-hud strong { font-size: 1rem; margin-left: 0.3rem; color: var(--mars-2); }
+.game-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.2rem; background: radial-gradient(circle, rgba(10,8,14,0.35), rgba(10,8,14,0.75)); text-align: center; padding: 1rem; }
+.game-overlay[hidden] { display: none; }
+.game-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.1rem, 2.4vw, 1.6rem); margin: 0; }
+.game-pad { position: absolute; right: 1rem; bottom: 1rem; display: none; grid-template-columns: repeat(3, 3.2rem); grid-template-rows: repeat(2, 3.2rem); gap: 0.4rem; }
+.game-pad button { border: 0; border-radius: 14px; background: rgba(12,12,20,0.65); color: #fff; font-size: 1.3rem; touch-action: none; user-select: none; }
+.game-pad [data-pad="up"] { grid-column: 2; }
+.game-pad [data-pad="left"] { grid-column: 1; grid-row: 2; }
+.game-pad [data-pad="down"] { grid-column: 2; grid-row: 2; }
+.game-pad [data-pad="right"] { grid-column: 3; grid-row: 2; }
+@media (hover: none), (max-width: 860px) { .game-pad { display: grid; } .rover-game { aspect-ratio: 4 / 5; } }
+.game-fallback { display: none; position: absolute; inset: 0; place-content: center; text-align: center; color: var(--muted); margin: 0; padding: 1rem; }
+.rover-game.game-unavailable > :not(.game-fallback) { display: none; }
+.rover-game.game-unavailable .game-fallback { display: grid; }
