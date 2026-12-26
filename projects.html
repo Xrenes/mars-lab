@@ -42,7 +42,7 @@
       <div class="hero-copy">
         <p class="kicker reveal"><span class="dot" aria-hidden="true"></span>Research</p>
         <h1 id="page-heading" class="hero-title" data-split>Projects that <em>leave the lab.</em></h1>
-        <p class="hero-sub reveal">Ongoing and completed work across disciplines. Grab a crystal and pull it around while you read.</p>
+        <p class="hero-sub reveal">Ongoing and completed work across disciplines. Spin Mars and watch the comets fly by.</p>
       </div>
     </div>
   </section>
@@ -64,14 +64,16 @@
           <span>Best <strong data-game-best>0</strong></span>
         </div>
         <div class="game-overlay" data-game-overlay>
-          <p class="game-title" data-game-title>Drive with &uarr; &darr; &larr; &rarr; or W A S D</p>
+          <p class="game-title" data-game-title><span class="only-desktop">&uarr; speed up &middot; &darr; slow down &middot; &larr; &rarr; steer</span><span class="only-touch">Steer on the left &middot; speed on the right</span></p>
           <button type="button" class="btn btn-primary" data-game-start>Start driving</button>
         </div>
-        <div class="game-pad" aria-hidden="true">
-          <button type="button" data-pad="up" tabindex="-1">&uarr;</button>
-          <button type="button" data-pad="left" tabindex="-1">&larr;</button>
-          <button type="button" data-pad="down" tabindex="-1">&darr;</button>
-          <button type="button" data-pad="right" tabindex="-1">&rarr;</button>
+        <div class="game-pad game-pad-steer" aria-hidden="true">
+          <button type="button" data-pad="left" tabindex="-1">&#9664;<small>Left</small></button>
+          <button type="button" data-pad="right" tabindex="-1">&#9654;<small>Right</small></button>
+        </div>
+        <div class="game-pad game-pad-speed" aria-hidden="true">
+          <button type="button" data-pad="down" tabindex="-1">&#9660;<small>Slow</small></button>
+          <button type="button" data-pad="up" tabindex="-1">&#9650;<small>Speed</small></button>
         </div>
         <p class="game-fallback">The game needs WebGL and the site served over http(s).</p>
       </div>
