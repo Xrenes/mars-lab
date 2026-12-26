@@ -49,9 +49,27 @@
         </div>
       </div>
     </div>
+    <div id="planet-ui" class="planet-ui" hidden>
+      <div class="planet-card glass" aria-live="polite">
+        <div class="planet-card-head">
+          <div>
+            <p class="planet-type" data-planet-type></p>
+            <h2 class="planet-name" data-planet-name></h2>
+          </div>
+          <button type="button" class="planet-close" data-planet-close aria-label="Back to the whole Solar System">&times;</button>
+        </div>
+        <p class="planet-blurb" data-planet-blurb></p>
+        <dl class="planet-facts" data-planet-facts></dl>
+      </div>
+      <div class="planet-nav">
+        <button type="button" class="planet-arrow" data-planet-prev aria-label="Previous planet">&larr;</button>
+        <span class="planet-count" data-planet-count></span>
+        <button type="button" class="planet-arrow" data-planet-next aria-label="Next planet">&rarr;</button>
+      </div>
+    </div>
     <div class="hero-meta container" aria-hidden="true">
       <span>Est. 2026</span>
-      <span class="hint">Drag to rotate &middot; grab the orbiting objects</span>
+      <span class="hint">&larr; &rarr; visit the planets &middot; click one to zoom in</span>
       <span class="scroll-cue">Scroll</span>
     </div>
   </section>
@@ -172,6 +190,7 @@
 <script defer src="js/scene/kit.js"></script>
 <script defer src="js/scene/core.js"></script>
 <script defer src="js/scene/scenes.js"></script>
+<script defer src="js/scene/solar.js"></script>
 <script defer src="js/scene/boot.js"></script>
 </body>
 </html>

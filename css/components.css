@@ -268,3 +268,31 @@
   .cycle { height: 400px; }
   .pubs li { grid-template-columns: 1fr; gap: 0.3rem; }
 }
+
+/* ---------- home: Solar System fact card + planet arrows ---------- */
+.hero { position: relative; }
+.planet-ui { position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: 5.5rem; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem; width: min(340px, calc(100% - 2rem)); pointer-events: none; }
+.planet-ui > * { pointer-events: auto; }
+.planet-card { width: 100%; padding: 1.2rem 1.3rem; border-radius: 18px; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); pointer-events: none; }
+.planet-focus .planet-card { opacity: 1; transform: none; pointer-events: auto; }
+.planet-card.is-swap { animation: planet-swap .5s var(--ease-out); }
+@keyframes planet-swap { from { opacity: 0.2; transform: translateY(8px); } }
+.planet-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.planet-type { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mars-2); margin: 0 0 0.2rem; }
+.planet-name { font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; margin: 0; }
+.planet-close { background: none; border: 1px solid rgba(255,255,255,0.18); color: inherit; width: 2rem; height: 2rem; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+.planet-blurb { color: var(--muted); font-size: 0.9rem; line-height: 1.55; margin: 0.7rem 0 0.9rem; }
+.planet-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; margin: 0; }
+.planet-facts dt { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.planet-facts dd { margin: 0.1rem 0 0; font-size: 0.92rem; }
+.planet-nav { display: flex; align-items: center; gap: 0.7rem; padding: 0.35rem; border-radius: 999px; background: rgba(12,12,20,0.6); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+.planet-arrow { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: var(--grad); color: #fff; font-size: 1.1rem; cursor: pointer; transition: transform .2s; }
+.planet-arrow:hover, .planet-arrow:focus-visible { transform: scale(1.08); }
+.planet-count { min-width: 6.5rem; text-align: center; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero-copy { transition: opacity .5s var(--ease-out); }
+.planet-focus .hero-copy { opacity: 0.25; }
+.no-webgl .planet-ui { display: none; }
+@media (max-width: 860px) {
+  .planet-ui { left: 50%; right: auto; transform: translateX(-50%); bottom: 4.5rem; align-items: center; }
+  .planet-focus .hero-copy { opacity: 0; pointer-events: none; }
+}

@@ -1,5 +1,5 @@
 /* MARS Lab 3D scenes — one per page, picked by <body data-scene="...">.
-   home: Mars with a particle ring and draggable orbiters
+   (home: the Solar System lives in solar.js)
    research: floating glossy crystals   team: draggable node network
    contact: dotted globe with orbiting satellites
    Requires THREE (r149), kit.js and core.js. */
@@ -40,54 +40,6 @@
   }
 
   /* ---------------- home: Mars ---------------- */
-  function home(stage) {
-    const R = 1.6;
-    const small = stage.state.isMobile;
-    const tex = NS.createMarsTextures(small ? 320 : 512, small ? 160 : 256);
-    const tilt = new THREE.Group();
-    tilt.rotation.set(0.28, 0, 0.42);
-    stage.pivot.add(tilt);
-
-    const planet = new THREE.Mesh(
-      new THREE.SphereGeometry(R, 96, 64),
-      new THREE.MeshStandardMaterial({ map: tex.map, bumpMap: tex.bumpMap, bumpScale: 0.035, roughness: 0.95, metalness: 0, envMapIntensity: 0.2 })
-    );
-    const ring = NS.createRing(R * 1.5, R * 2.25, small ? 1400 : 3200, 0xffb27a);
-    tilt.add(planet, ring, NS.createAtmosphere(R * 1.012, 0xffa070, 0.9, true));
-    stage.pivot.add(NS.createAtmosphere(R * 1.28, 0xff5a2b, 1.5, false));
-
-    const orbiters = [
-      { geo: new THREE.IcosahedronGeometry(0.34, 0), color: 0xff6a3d, r: 2.7, speed: 0.32, phase: 0.2, lift: 0.35, model: 'mro', size: 0.9 },
-      { geo: new THREE.OctahedronGeometry(0.3, 0), color: 0x8fb4ff, r: 3.1, speed: -0.24, phase: 2.1, lift: -0.5, model: 'ingenuity', size: 0.7 },
-      { geo: new THREE.TorusGeometry(0.24, 0.09, 24, 64), color: 0xffc06a, r: 2.4, speed: 0.4, phase: 4.0, lift: 0.6, smooth: true },
-      { geo: new THREE.DodecahedronGeometry(0.28, 0), color: 0xf3eee8, r: 3.4, speed: 0.18, phase: 5.2, lift: -0.25, model: 'cubesat', size: 0.45 }
-    ].map((o) => {
-      const material = NS.glossy(o.color, o.smooth ? { flatShading: false, metalness: 0.8, roughness: 0.2 } : null);
-      const mesh = new THREE.Mesh(o.geo, material);
-      tilt.add(mesh);
-      stage.makeDraggable(mesh);
-      if (o.model) NS.attachModel(mesh, 'models/' + o.model + '.glb', o.size);
-      return { mesh, o };
-    });
-
-    const layout = followLayout(stage, {
-      desktop: { x: 0.55, y: 0, s: 1 },
-      mobile: { x: 0, y: 1.3, s: 0.62 },
-      drift: { x: 0.6, y: 2.4, z: -3.5 }
-    });
-
-    stage.onUpdate((s) => {
-      planet.rotation.y += s.delta * 0.07;
-      ring.rotation.y -= s.delta * 0.025;
-      orbiters.forEach(({ mesh, o }) => {
-        const a = o.phase + s.time * o.speed;
-        mesh.userData.home.set(Math.cos(a) * o.r, Math.sin(a) * o.r * o.lift * 0.35, Math.sin(a) * o.r);
-        spinMesh(mesh, s, 1);
-      });
-      layout(s);
-    });
-  }
-
   /* ---------------- research: floating crystals ---------------- */
   function research(stage) {
     const group = new THREE.Group();
@@ -266,5 +218,5 @@
     });
   }
 
-  NS.scenes = { home, research, team, contact };
+  NS.scenes = Object.assign(NS.scenes || {}, { research, team, contact });
 })();
